@@ -1,0 +1,247 @@
+/* Remove default spacing */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Page */
+
+body {
+
+    margin: 0;
+
+    padding: 30px;
+
+    background-color: #f2f2f2;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+/* Main registration box */
+
+.container {
+
+    width: 400px;
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+    background-color: white;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.3);
+
+}
+
+
+/* Heading */
+
+h1 {
+
+    text-align: center;
+
+    font-size: 20px;
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    font-weight: bold;
+
+}
+
+
+/* Each form field */
+
+.form-group {
+
+    width: 100%;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* Labels */
+
+label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 4px;
+
+}
+
+
+/* Input boxes and select */
+
+input,
+select {
+
+    display: block;
+
+    width: 100%;
+
+    height: 32px;
+
+    padding: 5px 7px;
+
+    border: 1px solid #aaa;
+
+    border-radius: 2px;
+
+    font-size: 12px;
+
+    background-color: white;
+
+}
+
+
+/* Dropdown */
+
+select {
+
+    background-color: #eeeeee;
+
+}
+
+
+/* Focus */
+
+input:focus,
+select:focus {
+
+    outline: none;
+
+    border: 1px solid #ff4b23;
+
+}
+
+
+/* Register button */
+
+button {
+
+    display: block;
+
+    width: 100%;
+
+    height: 30px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 0;
+
+    background-color: blue;
+
+    color: white;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+}
+
+
+/* Button hover */
+
+button:hover {
+
+    background-color: #0000cc;
+
+}
+
+
+/* Error message */
+
+#errorMessage {
+
+    display: none;
+
+    margin-top: 12px;
+
+    padding: 8px;
+
+    text-align: center;
+
+    background-color: #ffe0e0;
+
+    color: red;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+/* Success message */
+
+#successMessage {
+
+    display: none;
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: green;
+
+}
+
+
+/* Success heading */
+
+#successMessage h2 {
+
+    margin: 3px 0 8px 0;
+
+    font-size: 14px;
+
+}
+
+
+/* Success details */
+
+#successMessage p {
+
+    margin: 3px 0;
+
+    font-size: 12px;
+
+    line-height: 15px;
+
+    font-weight: bold;
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 450px) {
+
+    body {
+
+        padding: 15px;
+
+    }
+
+    .container {
+
+        width: 100%;
+
+    }
+
+}

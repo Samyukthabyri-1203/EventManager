@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Event Registration</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>Event Registration</h1>
+
+
+        <!-- Registration Form -->
+
+        <form id="registrationForm">
+
+            <!-- Name -->
+            <div class="form-group">
+
+                <label for="name">Name:</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+
+                <label for="email">Email:</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="form-group">
+
+                <label for="phone">Phone Number:</label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Enter 10-digit phone number"
+                    maxlength="10"
+                    required>
+
+            </div>
+
+
+            <!-- Event -->
+            <div class="form-group">
+
+                <label for="event">Event:</label>
+
+                <select id="event" required>
+
+                    <option value="">
+                        -- Select Event --
+                    </option>
+
+                    <option value="Seminar">
+                        Seminar
+                    </option>
+
+                    <option value="Workshop">
+                        Workshop
+                    </option>
+
+                    <option value="Hackathon">
+                        Hackathon
+                    </option>
+
+                    <option value="Cultural Event">
+                        Cultural Event
+                    </option>
+
+                    <option value="Sports">
+                        Sports
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Date -->
+            <div class="form-group">
+
+                <label for="date">
+                    Date of registration:
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required>
+
+            </div>
+
+
+            <!-- Register Button -->
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+
+        <!-- Error Message -->
+
+        <div id="errorMessage"></div>
+
+
+        <!-- Registration Successful -->
+
+        <!-- Hidden initially -->
+
+        <div id="successMessage">
+
+            <h2>Registration Successful!</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="resultName"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span id="resultEmail"></span>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <span id="resultPhone"></span>
+            </p>
+
+            <p>
+                <strong>Event:</strong>
+                <span id="resultEvent"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span id="resultDate"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const form =
+            document.getElementById("registrationForm");
+
+
+        form.addEventListener("submit", async function (e) {
+
+            // Prevent page refresh
+            e.preventDefault();
+
+
+            // Get values from form
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const phone =
+                document.getElementById("phone").value.trim();
+
+            const event =
+                document.getElementById("event").value;
+
+            const date =
+                document.getElementById("date").value;
+
+
+            // Hide previous messages
+
+            document.getElementById("successMessage")
+                .style.display = "none";
+
+            document.getElementById("errorMessage")
+                .style.display = "none";
+
+
+            try {
+
+                // Send data to Flask
+
+                const response = await fetch("/register", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        event: event,
+                        date: date
+
+                    })
+
+                });
+
+
+                // Get response
+
+                const result =
+                    await response.json();
+
+
+                // If registration is successful
+
+                if (result.success) {
+
+                    document.getElementById("resultName")
+                        .textContent = result.name;
+
+                    document.getElementById("resultEmail")
+                        .textContent = result.email;
+
+                    document.getElementById("resultPhone")
+                        .textContent = result.phone;
+
+                    document.getElementById("resultEvent")
+                        .textContent = result.event;
+
+                    document.getElementById("resultDate")
+                        .textContent = result.date;
+
+
+                    // Show success message
+
+                    document.getElementById("successMessage")
+                        .style.display = "block";
+
+
+                    // Clear form
+
+                    form.reset();
+
+                }
+
+                else {
+
+                    // Show error
+
+                    document.getElementById("errorMessage")
+                        .textContent = result.message;
+
+                    document.getElementById("errorMessage")
+                        .style.display = "block";
+
+                }
+
+            }
+
+            catch (error) {
+
+                document.getElementById("errorMessage")
+                    .textContent =
+                    "Unable to connect to the server.";
+
+                document.getElementById("errorMessage")
+                    .style.display = "block";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
